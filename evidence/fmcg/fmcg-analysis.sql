@@ -1,10 +1,10 @@
-SELECT 
+SELECT
     c.company_name,
     c.ticker,
     v.current_price,
     v.dcf_price,
     ROUND(((v.dcf_price - v.current_price) / v.current_price) * 100, 2) AS dcf_upside_pct,
-    CASE 
+    CASE
         WHEN ((v.dcf_price - v.current_price) / v.current_price) > 0.10 THEN 'BUY'
         WHEN ((v.dcf_price - v.current_price) / v.current_price) < -0.10 THEN 'OVERVALUED / SELL'
         ELSE 'HOLD'
@@ -13,7 +13,7 @@ FROM dbo.companies c
 INNER JOIN dbo.valuation_outputs v ON c.company_id = v.company_id
 ORDER BY dcf_upside_pct DESC;
 
-SELECT 
+SELECT
     c.company_name,
     v.enterprise_val_cr,
     v.pv_fcff_cr,
@@ -24,12 +24,12 @@ FROM dbo.companies c
 INNER JOIN dbo.valuation_outputs v ON c.company_id = v.company_id
 ORDER BY terminal_value_contrib_pct DESC;
 
-SELECT 
+SELECT
     c.company_name,
     v.cash_cr,
     v.debt_cr,
     ROUND(v.cash_cr - v.debt_cr, 2) AS net_cash_position_cr,
-    CASE 
+    CASE
         WHEN (v.cash_cr - v.debt_cr) > 0 THEN 'Net Cash (Strong Liquidity)'
         ELSE 'Net Debt (Leveraged)'
     END AS liquidity_status
@@ -37,7 +37,7 @@ FROM dbo.companies c
 INNER JOIN dbo.valuation_outputs v ON c.company_id = v.company_id;
 
 -- optional
-SELECT 
+SELECT
     c.company_name,
     v.current_price,
     v.dcf_price,
@@ -47,7 +47,7 @@ SELECT
 FROM dbo.companies c
 INNER JOIN dbo.valuation_outputs v ON c.company_id = v.company_id;
 
-SELECT 
+SELECT
     c.company_name,
     v.pe_price,
     DENSE_RANK() OVER (ORDER BY v.pe_price DESC) AS pe_valuation_rank,
@@ -58,7 +58,7 @@ INNER JOIN dbo.valuation_outputs v ON c.company_id = v.company_id;
 
 GO
 CREATE VIEW dbo.vw_fmcg_executive_summary AS
-SELECT 
+SELECT
     c.company_name,
     c.ticker,
     v.current_price,

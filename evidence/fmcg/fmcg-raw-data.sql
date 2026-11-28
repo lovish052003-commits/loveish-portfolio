@@ -38,7 +38,7 @@ CREATE TABLE dbo.valuation_outputs (
 GO
 
 -- Step 4: Populate Data
-INSERT INTO dbo.companies (company_id, company_name, ticker) 
+INSERT INTO dbo.companies (company_id, company_name, ticker)
 VALUES
     (1, 'Hindustan Unilever', 'HINDUNILVR'),
     (2, 'ITC Ltd.', 'ITC'),
@@ -46,8 +46,8 @@ VALUES
     (4, 'Varun Beverages', 'VBL'),
     (5, 'Britannia Industries', 'BRITANNIA');
 
-INSERT INTO dbo.valuation_outputs 
-(company_id, current_price, dcf_price, ev_ebitda_price, pe_price, wacc_pct, pv_fcff_cr, pv_tv_cr, enterprise_val_cr, cash_cr, debt_cr, equity_val_cr, shares_cr) 
+INSERT INTO dbo.valuation_outputs
+(company_id, current_price, dcf_price, ev_ebitda_price, pe_price, wacc_pct, pv_fcff_cr, pv_tv_cr, enterprise_val_cr, cash_cr, debt_cr, equity_val_cr, shares_cr)
 VALUES
     (1, 2086.60, 694.03, 2225.87, 3264.23, 11.64, 55644.40, 105654.95, 161299.35, 3248.00, 1478.00, 163069.35, 234.9591),
     (2, 276.50, 176.76, 782.08, 852.36, 11.52, 70746.76, 150113.23, 220859.99, 3008.79, 2399.06, 221469.72, 1252.9468),
