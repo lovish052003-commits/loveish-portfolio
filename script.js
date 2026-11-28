@@ -17,7 +17,7 @@ document.querySelectorAll('button[data-image]').forEach(button => button.addEven
   const source = button.querySelector('img');
   const large = dialog.querySelector('img');
   large.src = button.dataset.image;
-  large.alt = source.alt;
+  large.alt = source?.alt ?? button.dataset.alt ?? button.textContent.trim();
   dialog.showModal();
 }));
 dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
